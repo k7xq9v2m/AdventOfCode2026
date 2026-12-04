@@ -21,19 +21,19 @@ void dp(std::vector<bool>& forest, int topLeft, int& result, int forestWidth){
 
     if(topLeft < forestWidth - 1) dp(forest, topLeft + 1, result, forestWidth);
     dp(forest, topLeft + forestWidth, result, forestWidth);
-
 }
 
 
 int main(){
-
     std::vector<bool> forest;
     std::ifstream input("input.txt");
     char temp;
+    int y = 0;
     if(input.is_open()){
-        while(input >> temp){
+        while(input.get(temp)){
             if(temp == '#') forest.push_back(true);
             else if(temp == '.') forest.push_back(false);
+            else if(temp == '\n') y++;
         }
         input.close();
     }else{
@@ -41,11 +41,10 @@ int main(){
         return 1;
     }
 
-    int length = sqrt(forest.size());
+    int width = forest.size() / (y + 1);
     int result = 0;
 
-
-    dp(forest, 0, result, length);
+    dp(forest, 0, result, width);
 
     std::cout << result << std::endl;
     return 0;
