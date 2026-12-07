@@ -6,10 +6,19 @@
 #include <set>
 #include <sstream>
 #include <cmath>
+void move(int& current, int newNode, std::vector<bool>& visited){
+    visited[newNode] = true;
+    current = newNode;
+}
+void move(int& current, int newNode, std::vector<bool>& visited){
+    visited[newNode] = true;
+    current = newNode;
+}
 
 int main(){
     std::unordered_map<int, std::set<int>> neighbours;
 
+     int max = 0;
     std::ifstream input("input.txt");
     std::string temp;
     const char* delimiter = ",";
@@ -18,6 +27,7 @@ int main(){
             int first = stoi(temp);
             std::stringstream ss(temp.substr(std::to_string(first).size() + 1));
 
+            max = std::max(max, first);
             for(int i; ss >> i;){
                 neighbours[first].insert(i);
                 neighbours[i].insert(first);
@@ -40,7 +50,7 @@ int main(){
     }
 
     int length = std::sqrt(neighbours.size()) / 2;
-    std::vector<bool> visited(neighbours.size() + 1, false);
+    std::vector<bool> visited(max + 1, false);
     visited[current] = true;
     int sideA(0), sideB(0);
 
@@ -50,16 +60,15 @@ int main(){
         }
         for(auto j : neighbours[current]){
             if(!visited[j] && neighbours[j].size() == 3){
-                visited[j] = true;
-                current = j;
+                move(current,j,visited);
                 break;
             }
         }
     }
+
     for(auto i : neighbours[current]){
         if(!visited[i] && (neighbours[i].size() == 3 || neighbours[i].size() == 2)){
-            visited[i] = true;
-            sideB = i;
+            move(sideB,i,visited);
             break;
         }
     }
@@ -67,22 +76,19 @@ int main(){
     for(int i = 0; i < length; i++){
         for(auto j : neighbours[current]){
             if(!visited[j]){
-                visited[j] = true;
-                current = j;
+                move(current,j,visited);
                 break;
             }
         }
         for(auto j : neighbours[sideA]){
             if(!visited[j] && neighbours[j].find(current) != neighbours[j].end()){
-                visited[j] = true;
-                sideA = j;
+                move(sideA,j,visited);
                 break;
             }
         }
         for(auto j : neighbours[sideB]){
             if(!visited[j] && neighbours[j].find(current) != neighbours[j].end()){
-                visited[j] = true;
-                sideB = j;
+                move(sideB,j,visited);
                 break;
             }
         }
