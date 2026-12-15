@@ -44,7 +44,7 @@ int bfs(std::vector<std::string>& maze, std::pair<int,int> robot){
 
 int main(){
     std::vector<std::string> maze;
-    std::ifstream input("input.txt");
+    std::ifstream input("test.txt");
     std::string temp;
     if(input.is_open()){
         while(input >> temp){
@@ -73,7 +73,7 @@ int main(){
     }
 
     long long result = 1;
-    std::cout << "regions: ";
+    std::cout << "regions (reverse order): ";
     for(auto i : regions){
         std::cout << i << " ";
         result *= i;
