@@ -73,8 +73,11 @@ int main(){
     }
 
     long long result = 1;
+    std::cout << "regions: ";
     for(auto i : regions){
+        std::cout << i << " ";
         result *= i;
     }
+    std::cout << std::endl;
     std::cout << "result: " << result << std::endl;
 }
