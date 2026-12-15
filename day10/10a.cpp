@@ -44,7 +44,7 @@ int bfs(std::vector<std::string>& maze, std::pair<int,int> robot){
 
 int main(){
     std::vector<std::string> maze;
-    std::ifstream input("test.txt");
+    std::ifstream input("input.txt");
     std::string temp;
     if(input.is_open()){
         while(input >> temp){
